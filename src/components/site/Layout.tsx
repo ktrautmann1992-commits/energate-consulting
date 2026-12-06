@@ -47,7 +47,7 @@ function EgcLogo({ light, className }: { light?: boolean; className?: string }) 
 
 function Logo({ light }: { light?: boolean }) {
   return (
-    <Link to="/" className="flex items-center gap-3" aria-label="EGC Energie – Startseite">
+    <Link to="/" className="flex min-h-11 items-center gap-3" aria-label="EGC Energie – Startseite">
       <EgcLogo light={light} className="h-8 w-auto shrink-0 sm:h-9" />
       <span
         className={cn(
@@ -148,6 +148,9 @@ function Header() {
   );
 }
 
+const footerLink =
+  "flex min-h-11 w-fit items-center underline-offset-4 hover:text-on-dark hover:underline";
+
 function Footer() {
   return (
     <footer className="bg-primary-deep pb-28 pt-14 text-on-dark-muted md:pb-14">
@@ -160,21 +163,21 @@ function Footer() {
         </div>
         <div className="text-sm">
           <p className="font-bold text-on-dark">Kontakt</p>
-          <a href={`mailto:${EMAIL}`} className="mt-3 block hover:text-on-dark">
+          <a href={`mailto:${EMAIL}`} className={cn(footerLink, "mt-1")}>
             {EMAIL}
           </a>
           {PHONE && (
-            <a href={`tel:${PHONE.tel}`} className="mt-1 block hover:text-on-dark">
+            <a href={`tel:${PHONE.tel}`} className={footerLink}>
               {PHONE.display}
             </a>
           )}
         </div>
         <div className="text-sm">
           <p className="font-bold text-on-dark">Rechtliches</p>
-          <Link to="/impressum" className="mt-3 block hover:text-on-dark">
+          <Link to="/impressum" className={cn(footerLink, "mt-1")}>
             Impressum
           </Link>
-          <Link to="/datenschutz" className="mt-1 block hover:text-on-dark">
+          <Link to="/datenschutz" className={footerLink}>
             Datenschutz
           </Link>
         </div>
@@ -188,7 +191,10 @@ function Footer() {
 
 function MobileBar() {
   return (
-    <div className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 gap-2 border-t border-border bg-background/95 p-3 backdrop-blur md:hidden">
+    <nav
+      aria-label="Schnellkontakt"
+      className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 gap-2 border-t border-border bg-background/95 p-3 backdrop-blur md:hidden"
+    >
       {PHONE ? (
         <a href={`tel:${PHONE.tel}`} className={cn(ctaOutline, "px-3")}>
           <Phone className="size-5" /> Anrufen
@@ -201,15 +207,23 @@ function MobileBar() {
       <a href={BOOKING_URL} target="_blank" rel="noopener" className={cn(ctaPrimary, "px-3")}>
         <CalendarCheck className="size-5" /> Erstgespräch
       </a>
-    </div>
+    </nav>
   );
 }
 
 export function SiteLayout({ children }: { children: ReactNode }) {
   return (
     <div className="min-h-screen">
+      <a
+        href="#main"
+        className="sr-only z-[60] rounded-full bg-primary px-5 py-3 font-semibold text-primary-foreground focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+      >
+        Zum Inhalt springen
+      </a>
       <Header />
-      <main>{children}</main>
+      <main id="main" tabIndex={-1} className="outline-none">
+        {children}
+      </main>
       <Footer />
       <MobileBar />
     </div>

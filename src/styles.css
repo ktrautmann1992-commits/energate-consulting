@@ -1,11 +1,15 @@
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
+@import "@fontsource-variable/inter/index.css";
+@import "@fontsource/montserrat/latin-600.css";
+@import "@fontsource/montserrat/latin-700.css";
+@import "@fontsource/montserrat/latin-800.css";
 
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter Variable", "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Montserrat", ui-sans-serif, system-ui, sans-serif;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -56,7 +60,8 @@
   --muted: var(--secondary);
   --muted-foreground: oklch(0.486766265 0.027691079 250.336758419);
   --accent: oklch(0.947503059 0.03701898 128.90355201);
-  --accent-foreground: var(--energy-strong);
+  /* #2E6B2A – dunkles Grün aus dem EGC-Logo, für kleine grüne Schrift auf hellem Grün (≥ 4.5:1) */
+  --accent-foreground: #2e6b2a;
   --energy: oklch(0.680109882 0.180319263 136.301286178);
   --energy-strong: oklch(0.542904828 0.136132342 140.615761754);
   --energy-foreground: var(--primary-deep);
@@ -80,7 +85,7 @@
   --shadow-lift:
     0 2px 4px color-mix(in oklab, var(--primary) 5%, transparent),
     0 24px 48px -16px color-mix(in oklab, var(--primary) 25%, transparent);
-  --shadow-energy: 0 10px 28px -10px color-mix(in oklab, var(--energy) 45%, transparent);
+  --shadow-energy: 0 6px 16px -8px color-mix(in oklab, var(--primary-deep) 45%, transparent);
 }
 
 @layer base {
@@ -103,6 +108,21 @@
     font-family: var(--font-display);
     letter-spacing: 0;
     text-wrap: balance;
+  }
+  p,
+  li {
+    text-wrap: pretty;
+  }
+  ::selection {
+    background-color: color-mix(in oklab, var(--energy) 35%, transparent);
+    color: var(--foreground);
+  }
+  :focus-visible {
+    outline: 2px solid var(--energy);
+    outline-offset: 3px;
+  }
+  a {
+    text-underline-offset: 0.2em;
   }
 }
 
@@ -152,17 +172,19 @@
   text-transform: uppercase;
   color: var(--color-primary);
 }
-@utility reveal {
-  opacity: 0;
-  transform: translateY(18px);
+.reveal {
   transition:
     opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1),
     transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
-  &[data-visible="true"] {
-    opacity: 1;
-    transform: none;
-  }
-  @media (prefers-reduced-motion: reduce) {
+}
+/* Nur mit JavaScript ausblenden – ohne JS bleibt alles sichtbar */
+.js .reveal:not([data-visible="true"]) {
+  opacity: 0;
+  transform: translateY(18px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .js .reveal:not([data-visible="true"]) {
     opacity: 1;
     transform: none;
     transition: none;

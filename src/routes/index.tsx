@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useRef, useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent, type KeyboardEvent } from "react";
 import { z } from "zod";
 import * as Accordion from "@radix-ui/react-accordion";
 import {
@@ -25,6 +25,9 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import heroImg from "@/assets/hero-cool.jpg";
+import hero640 from "@/assets/hero-640.webp";
+import hero1024 from "@/assets/hero-1024.webp";
+import hero1600 from "@/assets/hero-1600.webp";
 import { CountUp } from "@/components/site/CountUp";
 import { Button } from "@/components/ui/button";
 import { SiteLayout, ctaGhostDark, ctaPrimary } from "@/components/site/Layout";
@@ -61,6 +64,26 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
+function onTabKey(
+  e: KeyboardEvent<HTMLDivElement>,
+  prefix: string,
+  count: number,
+  active: number,
+  setActive: (i: number) => void,
+) {
+  const keys: Record<string, number> = {
+    ArrowRight: (active + 1) % count,
+    ArrowLeft: (active - 1 + count) % count,
+    Home: 0,
+    End: count - 1,
+  };
+  const next = keys[e.key];
+  if (next === undefined) return;
+  e.preventDefault();
+  setActive(next);
+  document.getElementById(`${prefix}-tab-${next}`)?.focus();
+}
+
 const icons: Record<string, LucideIcon> = {
   cart: ShoppingCart,
   receipt: Receipt,
@@ -77,22 +100,20 @@ const icons: Record<string, LucideIcon> = {
 };
 
 function SectionHead({
-  eyebrow,
   title,
   text,
   light,
 }: {
-  eyebrow: string;
+  eyebrow?: string;
   title: string;
   text?: string;
   light?: boolean;
 }) {
   return (
     <Reveal className="max-w-3xl">
-      <p className={cn("eyebrow", light && "text-energy")}>{eyebrow}</p>
       <h2
         className={cn(
-          "mt-3 text-3xl font-extrabold leading-tight sm:text-4xl lg:text-5xl",
+          "text-3xl font-extrabold leading-tight sm:text-4xl lg:text-5xl",
           light && "text-on-dark",
         )}
       >
@@ -130,25 +151,32 @@ function Index() {
 function Hero() {
   return (
     <section id="top" className="relative overflow-hidden bg-primary-deep">
-      <img
-        src={heroImg}
-        alt=""
-        width={1600}
-        height={1104}
-        className="absolute inset-0 size-full object-cover"
-      />
+      <picture>
+        <source
+          type="image/webp"
+          srcSet={`${hero640} 640w, ${hero1024} 1024w, ${hero1600} 1600w`}
+          sizes="100vw"
+        />
+        <img
+          src={heroImg}
+          alt=""
+          width={1600}
+          height={1104}
+          fetchPriority="high"
+          decoding="async"
+          className="absolute inset-0 size-full object-cover"
+        />
+      </picture>
       <div className="absolute inset-0 bg-hero" />
       <div className="relative mx-auto max-w-7xl px-5 pb-16 pt-20 sm:pt-28 lg:px-8 lg:pb-24 lg:pt-36">
         <Reveal className="max-w-3xl">
-          <p className="inline-flex items-center gap-2 rounded-full border border-on-dark/20 bg-on-dark/10 px-4 py-1.5 text-sm font-semibold text-on-dark">
-            <span className="size-2 rounded-full bg-energy" /> Unabhängiger Dienstleister in der Energiewirtschaft
-          </p>
-          <h1 className="mt-6 text-4xl font-extrabold leading-[1.05] text-on-dark sm:text-6xl lg:text-7xl">
+          <h1 className="text-4xl font-extrabold leading-[1.05] text-on-dark sm:text-5xl lg:text-6xl">
             Energie strategisch einkaufen.{" "}
             <span className="text-energy">Effizienz messbar steigern.</span>
           </h1>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-on-dark-muted sm:text-xl">
-            Wir betreuen Industrie, Mittelstand und Immobilienportfolios bei strategischem
+            Als unabhängiger Dienstleister in der Energiewirtschaft betreuen wir Industrie,
+            Mittelstand und Immobilienportfolios bei strategischem
             Energieeinkauf, Energienebenkosten, Batteriespeichern, PV-Großanlagen und Smart Metering
             — datenbasiert, unabhängig und planbar.
           </p>
@@ -196,15 +224,10 @@ function Services() {
           return (
             <Reveal key={s.title} delay={(i % 3) * 80}>
               <article className="group flex h-full flex-col rounded-2xl border border-border bg-card p-7 shadow-card transition hover:-translate-y-1 hover:shadow-lift">
-                <div className="flex items-center justify-between">
-                  <span className="grid size-12 place-items-center rounded-xl bg-accent text-energy-strong transition group-hover:bg-energy group-hover:text-energy-foreground">
-                    <Icon className="size-6" />
-                  </span>
-                  <span className="text-sm font-bold text-muted-foreground">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                </div>
-                <h3 className="mt-6 text-xl font-bold">{s.title}</h3>
+                <h3 className="flex items-start gap-3 text-xl font-bold">
+                  <Icon className="mt-0.5 size-6 shrink-0 text-energy-strong" aria-hidden="true" />
+                  {s.title}
+                </h3>
                 <p className="mt-3 leading-relaxed text-muted-foreground">{s.text}</p>
                 <ul className="mt-6 space-y-2.5 border-t border-border pt-5 text-sm font-medium">
                   {s.points.map((p) => (
@@ -234,19 +257,23 @@ function Procurement() {
           light
           eyebrow="Energiebeschaffung"
           title="Viele Modelle. Ein klarer Plan."
-          text="Wir kombinieren Festpreis, Spotmarkt, Tranchen und PPA zu einem Beschaffungsmix, der zu Ihrem Lastgang, Ihrem Risikoprofil und Ihren Nachhaltigkeitszielen passt."
+          text="Wir stellen aus Festpreis, Spotmarkt, Tranchen und PPA den Beschaffungsmix zusammen, der zu Ihrem Lastgang, Ihrem Risikoprofil und Ihren Nachhaltigkeitszielen passt – und bewirtschaften ihn für Sie beim passenden Versorger."
         />
         <div
           role="tablist"
           aria-label="Beschaffungsmodelle"
+          onKeyDown={(e) => onTabKey(e, "modell", models.length, active, setActive)}
           className="mt-10 flex gap-2 overflow-x-auto pb-2"
         >
           {models.map((x, i) => (
             <Button
               variant="ghost"
               key={x.key}
+              id={`modell-tab-${i}`}
               role="tab"
               aria-selected={i === active}
+              aria-controls="modell-panel"
+              tabIndex={i === active ? 0 : -1}
               onClick={() => setActive(i)}
               className={cn(
                 "min-h-12 shrink-0 rounded-full px-5 text-sm font-bold transition",
@@ -261,6 +288,9 @@ function Procurement() {
         </div>
         <div
           key={m.key}
+          id="modell-panel"
+          role="tabpanel"
+          aria-labelledby={`modell-tab-${active}`}
           className="mt-8 grid gap-6 rounded-3xl bg-card p-7 text-card-foreground shadow-lift animate-in fade-in duration-500 sm:p-10 lg:grid-cols-[1.2fr_1fr_1fr]"
         >
           <div>
@@ -308,6 +338,7 @@ function Industries() {
         className="mt-12 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6"
         role="tablist"
         aria-label="Branchen"
+        onKeyDown={(e) => onTabKey(e, "branche", industries.length, active, setActive)}
       >
         {industries.map((x, i) => {
           const Icon = icons[x.icon] ?? Factory;
@@ -315,8 +346,11 @@ function Industries() {
             <Button
               variant="ghost"
               key={x.key}
+              id={`branche-tab-${i}`}
               role="tab"
               aria-selected={i === active}
+              aria-controls="branche-panel"
+              tabIndex={i === active ? 0 : -1}
               onClick={() => setActive(i)}
               className={cn(
                 "flex h-auto min-h-28 whitespace-normal flex-col items-start justify-between gap-3 rounded-2xl border p-4 text-left text-sm font-bold transition",
@@ -326,6 +360,7 @@ function Industries() {
               )}
             >
               <Icon
+                aria-hidden="true"
                 className={cn(
                   "size-6",
                   i === active ? "text-energy-foreground" : "text-energy-strong",
@@ -338,6 +373,9 @@ function Industries() {
       </div>
       <div
         key={ind.key}
+        id="branche-panel"
+        role="tabpanel"
+        aria-labelledby={`branche-tab-${active}`}
         className="mt-6 grid gap-8 rounded-3xl border border-border bg-card p-7 shadow-card animate-in fade-in duration-500 sm:p-10 lg:grid-cols-2"
       >
         <div>
@@ -382,25 +420,33 @@ function Process() {
     <section id="ablauf" className="bg-secondary py-20 lg:py-28">
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
         <SectionHead eyebrow="Ablauf" title="So starten wir gemeinsam" />
-        <ol className="relative mt-14 grid gap-8 lg:grid-cols-4 lg:gap-6">
+        <div className="relative mt-14">
           <div
-            aria-hidden
+            aria-hidden="true"
             className="absolute left-6 top-6 h-[calc(100%-3rem)] w-px bg-primary/20 lg:left-6 lg:right-6 lg:h-px lg:w-auto"
           />
-          {steps.map((s, i) => (
-            <Reveal key={s.title} delay={i * 100}>
-              <li className="relative flex gap-5 lg:flex-col">
-                <span className="relative z-10 grid size-12 shrink-0 place-items-center rounded-full bg-energy text-energy-foreground text-base font-extrabold">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <div>
-                  <h3 className="text-xl font-bold">{s.title}</h3>
-                  <p className="mt-2 leading-relaxed text-muted-foreground">{s.text}</p>
-                </div>
+          <ol className="relative grid gap-8 lg:grid-cols-4 lg:gap-6">
+            {steps.map((s, i) => (
+              <li key={s.title}>
+                <Reveal delay={i * 100} className="relative flex gap-5 lg:flex-col">
+                  <span
+                    aria-hidden="true"
+                    className="relative z-10 grid size-12 shrink-0 place-items-center rounded-full bg-energy text-base font-extrabold text-energy-foreground"
+                  >
+                    {i + 1}
+                  </span>
+                  <div>
+                    <h3 className="text-xl font-bold">
+                      <span className="sr-only">Schritt {i + 1}: </span>
+                      {s.title}
+                    </h3>
+                    <p className="mt-2 leading-relaxed text-muted-foreground">{s.text}</p>
+                  </div>
+                </Reveal>
               </li>
-            </Reveal>
-          ))}
-        </ol>
+            ))}
+          </ol>
+        </div>
         <Reveal className="mt-12">
           <a href={BOOKING_URL} target="_blank" rel="noopener" className={ctaPrimary}>
             <CalendarCheck className="size-5" /> 30-Minuten-Termin buchen
@@ -484,7 +530,7 @@ const schema = z.object({
 });
 
 const field =
-  "mt-1.5 block min-h-12 w-full rounded-xl border border-input bg-background px-4 text-base outline-none transition focus:border-primary focus:ring-2 focus:ring-ring/30";
+  "mt-1.5 block min-h-12 w-full rounded-xl border border-input bg-background px-4 text-base outline-none transition placeholder:text-muted-foreground focus:border-primary focus:ring-2 focus:ring-ring/30";
 
 function Contact() {
   const [status, setStatus] = useState<"idle" | "sending" | "ok" | "error">("idle");
@@ -595,10 +641,12 @@ function Contact() {
                   name="name"
                   autoComplete="name"
                   className={field}
+                  required
                   aria-invalid={!!errors["name"]}
+                  aria-describedby={errors["name"] ? "name-error" : undefined}
                 />
                 {errors["name"] && (
-                  <span className="mt-1 block text-destructive">{errors["name"]}</span>
+                  <span id="name-error" className="mt-1 block text-destructive">{errors["name"]}</span>
                 )}
               </label>
               <label className="text-sm font-semibold">
@@ -612,10 +660,12 @@ function Contact() {
                   type="email"
                   autoComplete="email"
                   className={field}
+                  required
                   aria-invalid={!!errors["email"]}
+                  aria-describedby={errors["email"] ? "email-error" : undefined}
                 />
                 {errors["email"] && (
-                  <span className="mt-1 block text-destructive">{errors["email"]}</span>
+                  <span id="email-error" className="mt-1 block text-destructive">{errors["email"]}</span>
                 )}
               </label>
               <label className="text-sm font-semibold">

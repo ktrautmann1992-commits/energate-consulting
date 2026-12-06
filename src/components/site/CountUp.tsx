@@ -67,7 +67,8 @@ export function CountUp({
   }, [value, animate, onStart]);
 
   return (
-    <span ref={ref} className="counter" aria-label={value}>
+    <span ref={ref} className="counter">
+      <span className="sr-only">{value}</span>
       <span className="counter-final" aria-hidden="true">
         {value}
       </span>
