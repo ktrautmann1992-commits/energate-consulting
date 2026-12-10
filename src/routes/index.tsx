@@ -46,11 +46,9 @@ import {
 } from "@/lib/content";
 import { cn } from "@/lib/utils";
 
-const TITLE = "Energiebeschaffung für Unternehmen | Saarland & RLP | EGC Energie";
+const TITLE = "EGC Energie – Dienstleister in der Energiewirtschaft | Waldmohr";
 const DESC =
-  "Gewerbestrom und Gewerbegas günstiger beschaffen: EGC Energie aus Waldmohr prüft Netzentgelte und Stromsteuer und wählt den passenden Versorger – für Unternehmen im Saarland und in Rheinland-Pfalz.";
-
-const ORG_JSON_LD = "{\"@context\": \"https://schema.org\", \"@type\": \"ProfessionalService\", \"@id\": \"https://egc-energie.de/#unternehmen\", \"name\": \"EGC Energie\", \"url\": \"https://egc-energie.de/\", \"logo\": \"https://egc-energie.de/apple-touch-icon.png\", \"image\": \"https://egc-energie.de/og-image.jpg\", \"description\": \"Unabhängiger Dienstleister in der Energiewirtschaft: Energiebeschaffung für Unternehmen, Prüfung von Netzentgelten und Energienebenkosten, Stromsteuer-Rückerstattung, Batteriespeicher und Smart Metering.\", \"founder\": {\"@type\": \"Person\", \"name\": \"Karsten Trautmann\"}, \"telephone\": \"+49 6373 8920114\", \"email\": \"anfrage@egc-energie.de\", \"address\": {\"@type\": \"PostalAddress\", \"streetAddress\": \"In den Erlenwiesen 11\", \"postalCode\": \"66914\", \"addressLocality\": \"Waldmohr\", \"addressRegion\": \"Rheinland-Pfalz\", \"addressCountry\": \"DE\"}, \"areaServed\": [{\"@type\": \"State\", \"name\": \"Saarland\"}, {\"@type\": \"State\", \"name\": \"Rheinland-Pfalz\"}], \"knowsAbout\": [\"Energiebeschaffung\", \"Gewerbestrom\", \"Gewerbegas\", \"Netzentgelte\", \"Stromsteuer-Rückerstattung\", \"Energienebenkosten\", \"Batteriespeicher\", \"Smart Metering\"]}";
+  "Energie strategisch einkaufen. Effizienz messbar steigern. Ihr unabhängiger Dienstleister in der Energiewirtschaft für Energieeinkauf, Energienebenkosten, Batteriespeicher, PV und Smart Metering.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -60,15 +58,8 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: TITLE },
       { property: "og:description", content: DESC },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://egc-energie.de/" },
-      { property: "og:image", content: "https://egc-energie.de/og-image.jpg" },
-      { property: "og:image:width", content: "1200" },
-      { property: "og:image:height", content: "630" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:image", content: "https://egc-energie.de/og-image.jpg" },
     ],
-    links: [{ rel: "canonical", href: "https://egc-energie.de/" }],
-    scripts: [{ type: "application/ld+json", children: ORG_JSON_LD }],
   }),
   component: Index,
 });
@@ -185,7 +176,7 @@ function Hero() {
           </h1>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-on-dark-muted sm:text-xl">
             Als unabhängiger Dienstleister in der Energiewirtschaft betreuen wir Industrie,
-            Mittelstand und Immobilienportfolios im Saarland und in Rheinland-Pfalz bei strategischem
+            Mittelstand und Immobilienportfolios bei strategischem
             Energieeinkauf, Energienebenkosten, Batteriespeichern, PV-Großanlagen und Smart Metering
             — datenbasiert, unabhängig und planbar.
           </p>
@@ -225,7 +216,7 @@ function Services() {
       <SectionHead
         eyebrow="Leistungen"
         title="Alles, was Ihre Energieabteilung leisten müsste"
-        text="Energiebeschaffung für Unternehmen, dauerhaft statt projektweise: Marktbeobachtung, Ausschreibung von Gewerbestrom und Gewerbegas, Verträge, Fristen und Rechnungsprüfung in einer Hand."
+        text="Wir arbeiten dauerhaft für Sie, nicht projektweise: Marktbeobachtung, Beschaffung, Verträge, Fristen und Rechnungsprüfung in einer Hand."
       />
       <div className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
         {services.map((s, i) => {
@@ -341,7 +332,7 @@ function Industries() {
       <SectionHead
         eyebrow="Branchen"
         title="Ihre Branche, Ihre Herausforderungen"
-        text="Ob Produktionsbetrieb, Hotel, Bäckerei oder Hausverwaltung: Wählen Sie Ihren Bereich — dahinter liegt jeweils eine eigene Seite mit Angebotsanfrage und Checkliste."
+        text="Wählen Sie Ihren Bereich — dahinter liegt jeweils eine eigene Seite mit Angebotsanfrage und Checkliste."
       />
       <div
         className="mt-12 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6"
@@ -472,8 +463,8 @@ function About() {
       <div className="grid items-center gap-10 lg:grid-cols-2">
         <SectionHead
           eyebrow="Über uns"
-          title="EGC Energie aus Waldmohr — Ihr Dienstleister in der Energiewirtschaft"
-          text="Von Waldmohr aus betreuen wir Unternehmen im Saarland und in Rheinland-Pfalz, etwa rund um Homburg, Saarbrücken, Kaiserslautern, Zweibrücken und Pirmasens. Wir arbeiten dauerhaft für Sie, nicht projektweise: Marktbeobachtung, Beschaffung, Verträge, Fristen und Rechnungsprüfung in einer Hand."
+          title="EGC Energie — Ihr Dienstleister in der Energiewirtschaft"
+          text="Wir arbeiten dauerhaft für Sie, nicht projektweise: Marktbeobachtung, Beschaffung, Verträge, Fristen und Rechnungsprüfung in einer Hand."
         />
         <Reveal delay={120}>
           <div className="rounded-3xl bg-deep p-8 text-on-dark shadow-lift sm:p-10">

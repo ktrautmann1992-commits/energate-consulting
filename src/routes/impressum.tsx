@@ -11,7 +11,6 @@ export const Route = createFileRoute("/impressum")({
       { property: "og:title", content: T }, { property: "og:description", content: D },
       { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" },
     ],
-    links: [{ rel: "canonical", href: "https://egc-energie.de/impressum" }],
   }),
   component: () => (
     <LegalPage eyebrow="Impressum" title="Angaben gemäß § 5 DDG">

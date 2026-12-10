@@ -28,13 +28,13 @@ export const services = [
   {
     title: "Energienebenkosten",
     text: "Netzentgelte, Konzessionsabgabe, Umlagen und Steuern machen oft mehr als die Hälfte Ihrer Energiekosten aus. Wir prüfen jede Position und holen zu Unrecht gezahlte Beträge zurück.",
-    points: ["Rechnungsprüfung und Rückforderung", "Stromsteuer-Rückerstattung und Entlastungen (StromStG, BesAR)", "Netzentgelte prüfen und senken (§ 19 StromNEV)"],
+    points: ["Rechnungsprüfung und Rückforderung", "Befreiungen und Privilegien (StromStG, BesAR)", "Optimierung Netzentgelte (§ 19 StromNEV)"],
     icon: "receipt",
   },
   {
     title: "Industriebatteriespeicher",
     text: "Vom Business Case bis zur Inbetriebnahme: Wirtschaftlichkeit, Auslegung und Multi-Use-Strategien für Großspeicher im industriellen Einsatz.",
-    points: ["Wirtschaftlichkeitsanalyse und Förderung", "Auslegung und Ausschreibung", "Lastspitzen senken (Peak-Shaving) und Regelleistung vermarkten"],
+    points: ["Wirtschaftlichkeitsanalyse und Förderung", "Auslegung und Ausschreibung", "Vermarktung Regelleistung und Peak-Shaving"],
     icon: "battery",
   },
   {
@@ -46,7 +46,7 @@ export const services = [
   {
     title: "Smart Meter & Monitoring",
     text: "Wir integrieren intelligente Messsysteme in Ihre Betriebsführung und schaffen die Datengrundlage für aktives Lastmanagement und automatisierte Reports.",
-    points: ["SLP-Zähler digitalisieren, iMSys und RLM anbinden", "Lastgangmonitoring in Echtzeit", "KPI-Reporting für die Geschäftsleitung"],
+    points: ["iMSys-Rollout und Anbindung", "Lastgangmonitoring in Echtzeit", "KPI-Reporting für die Geschäftsleitung"],
     icon: "gauge",
   },
   {
@@ -112,8 +112,6 @@ export const steps = [
 ];
 
 export const faqs = [
-  { q: "Liefern Sie selbst Strom oder Gas?", a: "Nein. EGC Energie ist kein Energieversorger. Wir wählen für Ihren Gewerbestrom und Ihr Gewerbegas den passenden Versorger aus und bewirtschaften Ihr Beschaffungsmodell dort dauerhaft für Sie." },
-  { q: "In welcher Region sind Sie tätig?", a: "Von Waldmohr aus betreuen wir Unternehmen im Saarland und in Rheinland-Pfalz, etwa rund um Homburg, Saarbrücken, Kaiserslautern, Zweibrücken und Pirmasens." },
   { q: "Was kostet uns die Zusammenarbeit?", a: "Das Erstgespräch und die Markteinschätzung sind kostenlos. Die Vergütung klären wir transparent vor Beauftragung — abhängig von Volumen und Leistungsumfang." },
   { q: "Müssen wir unseren Versorger wechseln?", a: "Nein. Wir arbeiten mit Partnerschaften statt Wechselmodellen. Wenn Ihr bestehender Versorger das beste Angebot macht, bleiben Sie dort." },
   { q: "Welche Unterlagen brauchen Sie von uns?", a: "Für den Start genügt die letzte Jahresabrechnung. Für die Feinanalyse zusätzlich der Lastgang, den Sie beim Netzbetreiber kostenlos erhalten." },
