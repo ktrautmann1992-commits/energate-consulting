@@ -41,6 +41,7 @@ export const Route = createRootRoute({
         name: "description",
         content: "Energie strategisch einkaufen. Effizienz messbar steigern.",
       },
+      { property: "og:site_name", content: "EGC Energie" },
       { name: "author", content: "EGC Energie" },
       { name: "theme-color", content: "#0F2440" },
       { property: "og:type", content: "website" },

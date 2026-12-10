@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://egc-energie.de/sitemap.xml
